@@ -142,3 +142,4 @@ html[data-motion=reduced] .savings-liquid,html[data-motion=reduced] .savings-pro
 .brand-name{white-space:nowrap;font-weight:750;letter-spacing:-.045em}.brand-tracker{color:#c3f082}[data-theme="light"] .brand-tracker{color:#477b20}
 .paid-burst{position:fixed;width:0;height:0;pointer-events:none;z-index:60}.paid-burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%}
 @media(prefers-reduced-motion:reduce){.paid-burst{display:none}}
+@media(max-width:760px){body:before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:30;pointer-events:none}.bottom-nav{transform:translateZ(0)}html.keyboard-open .bottom-nav{visibility:hidden;pointer-events:none}}
