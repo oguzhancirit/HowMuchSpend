@@ -143,3 +143,4 @@ html[data-motion=reduced] .savings-liquid,html[data-motion=reduced] .savings-pro
 .paid-burst{position:fixed;width:0;height:0;pointer-events:none;z-index:60}.paid-burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%}
 @media(prefers-reduced-motion:reduce){.paid-burst{display:none}}
 @media(max-width:760px){body:before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:30;pointer-events:none}.bottom-nav{transform:translateZ(0)}html.keyboard-open .bottom-nav{visibility:hidden;pointer-events:none}}
+.transaction.reminder-focus{border-radius:14px;box-shadow:0 0 0 2px var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);transition:box-shadow .3s,background .3s}
