@@ -37,7 +37,7 @@ test('Payment tracking replaces records navigation without changing the calendar
 test('Pending queue stays in the calendar and expands; anchored date shortcuts remain protected',()=>{
   const f=fixture();f.run("month='2026-10';view='calendar';render()");f.click({action:'pending'});
   assert.equal(f.run('view'),'calendar');assert.equal(f.run('expandedPending'),true);assert.equal(f.run('month'),'2026-10');assert.equal(f.run('prefs.currency'),'TRY');
-  f.run("openEntry(findOcc('card@2026-10-31'))");assert.equal(f.node('#entry-date').disabled,true);const original=f.node('#entry-date').value;f.click({quickDate:'1'});assert.equal(f.node('#entry-date').value,original);
+  f.run("openEntry(findOcc('card@2026-10-31'))");assert.equal(f.node('#entry-date').disabled,false);const original=f.node('#entry-date').value;f.click({quickDate:'1'});assert.notEqual(f.node('#entry-date').value,original);
 });
 test('Compact entry form saves exact EUR cents and displays a preview while keeping existing paid states',()=>{
   const f=fixture();f.run("selected='2026-10-10';prefs.currency='EUR';openEntry()");

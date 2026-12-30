@@ -77,3 +77,10 @@ test('Currency changes apply only to selected occurrence and survive backup',()=
  assert.throws(()=>validateData(db(entry({currency:'GBP'}))));
  const euro=db(entry({currency:'EUR',overrides:{'2026-02-28':{title:'Legacy override',amountCents:30000,category:'card',bank:'akbank',notes:''}}}));assert.equal(at(validateData(euro),'2026-02-28').currency,'EUR');
 });
+test('Editing one occurrence with a new date moves only that occurrence',()=>{
+  const data=db(entry({paidDates:['2026-02-28']})),feb=at(data,'2026-02-28');
+  const changed=validateData(editOccurrence(data,feb,{...entry(),date:'2026-02-20',amountCents:7000,paid:true},'one'));
+  assert.equal(occurrences(changed,'2026-02-28','2026-02-28').length,0);
+  const moved=at(changed,'2026-02-20');assert.equal(moved.amountCents,7000);assert.equal(moved.paid,true);
+  assert.equal(at(changed,'2026-03-31').amountCents,10001);assert.equal(at(changed,'2026-01-31').amountCents,10001);
+});

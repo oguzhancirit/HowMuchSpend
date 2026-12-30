@@ -86,12 +86,19 @@ export function setPaid(data,occ,paid) {
 }
 export function editOccurrence(data,occ,changes,scope) {
   const copy=structuredClone(data), e=copy.entries.find(e=>e.id===occ.seriesId);
-  const {paid,...fields}=changes;
+  const {paid,date:newDate,...fields}=changes;
   if(e.recurrence==='none') {
     Object.assign(e,fields); e.paidDates=paid?[e.startDate]:[];
     e.overrides={};e.skips=[];return copy;
   }
   if(scope==='one') {
+    if(newDate&&newDate!==occ.date) {
+      // Move just this occurrence: skip it in the series and add a one-off on the new day.
+      e.skips=[...new Set([...e.skips,occ.date])]; delete e.overrides[occ.date];
+      e.paidDates=e.paidDates.filter(d=>d!==occ.date);
+      copy.entries.push({id:id(),type:e.type,title:fields.title,amountCents:fields.amountCents,currency:fields.currency||occ.currency||'TRY',category:fields.category,bank:fields.bank,notes:fields.notes,startDate:newDate,recurrence:'none',count:null,endDate:null,skips:[],overrides:{},paidDates:paid?[newDate]:[]});
+      return copy;
+    }
     e.overrides[occ.date]={title:fields.title,amountCents:fields.amountCents,currency:fields.currency||occ.currency||'TRY',category:fields.category,bank:fields.bank,notes:fields.notes};
     e.paidDates=e.paidDates.filter(d=>d!==occ.date); if(paid)e.paidDates.push(occ.date);
     return copy;
